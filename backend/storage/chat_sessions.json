@@ -1,0 +1,28 @@
+{
+  "40beb2fe-7ec1-4cd7-a61b-1c98704e75cb": [
+    {
+      "symptoms": [
+        "fever",
+        "headache"
+      ],
+      "response": {
+        "session_id": "40beb2fe-7ec1-4cd7-a61b-1c98704e75cb",
+        "emergency": false,
+        "possible_conditions": {
+          "General & Viral Infections": [
+            "Influenza",
+            "Viral Fever",
+            "Common Cold"
+          ],
+          "Headache-related": [
+            "Tension Headache",
+            "Migraine",
+            "Sinus Headache"
+          ]
+        },
+        "advice": "Based on the symptoms you described, the listed conditions are commonly associated possibilities. This is not a diagnosis. If symptoms worsen, seek medical attention.",
+        "disclaimer": "\u26a0\ufe0f Disclaimer: This system provides preliminary health guidance only. It does not diagnose diseases or replace professional medical advice. If symptoms persist or worsen, consult a qualified healthcare professional."
+      }
+    }
+  ]
+}

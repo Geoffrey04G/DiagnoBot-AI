@@ -1,0 +1,98 @@
+{
+  "fever": {
+    "conditions": ["Viral Fever", "Influenza", "Common Cold"],
+    "category": "General & Viral Infections"
+  },
+  "cough": {
+    "conditions": ["Common Cold", "Bronchitis (non-severe)", "COVID-like symptoms"],
+    "category": "Respiratory"
+  },
+  "sore throat": {
+    "conditions": ["Tonsillitis", "Throat Infection", "Common Cold"],
+    "category": "General & Viral Infections"
+  },
+  "runny nose": {
+    "conditions": ["Allergic Rhinitis", "Common Cold", "Sinusitis"],
+    "category": "Respiratory"
+  },
+  "headache": {
+    "conditions": ["Tension Headache", "Migraine", "Sinus Headache"],
+    "category": "Headache-related"
+  },
+  "acidity": {
+    "conditions": ["Acid Reflux (GERD)", "Indigestion"],
+    "category": "Digestive Problems"
+  },
+  "abdominal pain": {
+    "conditions": ["Gastritis", "Food Poisoning", "IBS"],
+    "category": "Digestive Problems"
+  },
+  "diarrhea": {
+    "conditions": ["Food Poisoning", "Diarrhea"],
+    "category": "Digestive Problems"
+  },
+  "constipation": {
+    "conditions": ["Constipation", "Dehydration"],
+    "category": "Digestive Problems"
+  },
+  "skin rash": {
+    "conditions": ["Allergic Rash", "Heat Rash", "Contact Dermatitis"],
+    "category": "Skin Conditions"
+  },
+  "itching": {
+    "conditions": ["Fungal Infection", "Eczema", "Allergic Rash"],
+    "category": "Skin Conditions"
+  },
+  "joint pain": {
+    "conditions": ["Minor Joint Sprain", "Tendinitis"],
+    "category": "Musculoskeletal"
+  },
+  "muscle pain": {
+    "conditions": ["Muscle Strain", "Viral Fever"],
+    "category": "Musculoskeletal"
+  },
+  "back pain": {
+    "conditions": ["Lower Back Pain", "Muscle Strain"],
+    "category": "Musculoskeletal"
+  },
+  "shortness of breath": {
+    "conditions": ["Asthma (mild)", "Allergic Rhinitis"],
+    "category": "Respiratory"
+  },
+  "fatigue": {
+    "conditions": ["Vitamin Deficiency", "Sleep Deprivation", "Stress"],
+    "category": "Lifestyle Conditions"
+  },
+  "anxiety": {
+    "conditions": ["Stress-related Symptoms", "Anxiety"],
+    "category": "Lifestyle Conditions"
+  },
+  "irregular periods": {
+    "conditions": ["Hormonal Imbalance", "PMS"],
+    "category": "Women’s Health"
+  },
+  "menstrual cramps": {
+    "conditions": ["PMS", "Menstrual Cramps"],
+    "category": "Women’s Health"
+  },
+  "frequent urination": {
+    "conditions": ["Diabetes Risk (Screening Only)"],
+    "category": "Diabetes Risk Screening"
+  },
+  "increased thirst": {
+    "conditions": ["Diabetes Risk (Screening Only)", "Dehydration"],
+    "category": "Diabetes Risk Screening"
+  },
+  "minor burn": {
+    "conditions": ["Minor Burn"],
+    "category": "First Aid"
+  },
+  "cut": {
+    "conditions": ["Cut or Scrape"],
+    "category": "First Aid"
+  },
+  "bruise": {
+    "conditions": ["Bruise"],
+    "category": "First Aid"
+  }
+}
