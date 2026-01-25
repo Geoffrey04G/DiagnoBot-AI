@@ -1,20 +1,21 @@
-import json
-from pathlib import Path
+def analyze_symptoms(text: str) -> str:
+    if "fever" in text and "headache" in text:
+        return (
+            "Based on the symptoms you mentioned, this could be associated with a "
+            "common viral infection or fatigue. Ensure adequate rest, hydration, "
+            "and monitor your symptoms. If fever persists beyond 2–3 days or worsens, "
+            "consult a healthcare professional."
+        )
 
-DATA_PATH = Path(__file__).parent.parent / "data" / "symptoms_conditions.json"
+    if "stomach" in text or "vomiting" in text:
+        return (
+            "These symptoms may relate to digestive discomfort such as indigestion "
+            "or mild food-related illness. Drink fluids and eat light foods. "
+            "Seek medical advice if symptoms persist."
+        )
 
-def map_symptoms(symptoms):
-    with open(DATA_PATH) as f:
-        database = json.load(f)
-
-    results = {}
-
-    for symptom in symptoms:
-        if symptom in database:
-            entry = database[symptom]
-            category = entry["category"]
-            if category not in results:
-                results[category] = set()
-            results[category].update(entry["conditions"])
-
-    return {k: list(v) for k, v in results.items()}
+    return (
+        "Thank you for sharing your symptoms. While this assistant cannot provide a "
+        "medical diagnosis, it is recommended to monitor your condition and consult "
+        "a healthcare professional if symptoms worsen or persist."
+    )

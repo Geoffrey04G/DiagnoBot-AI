@@ -1,42 +1,34 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.schemas import ChatRequest, ChatResponse
-from app.config import APP_NAME, VERSION, DISCLAIMER
-from app.utils import normalize_symptoms, generate_session_id
 from app.triage import check_emergency
-from app.symptom_mapper import map_symptoms
-from app.llm_engine import generate_advice
-from app.session_manager import store_message
+from app.symptom_mapper import analyze_symptoms
 
-app = FastAPI(title=APP_NAME, version=VERSION)
+app = FastAPI(title="DiagnoBot AI")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.post("/chat", response_model=ChatResponse)
-def chat(request: ChatRequest):
+def chat_endpoint(request: ChatRequest):
+    user_text = request.message.lower()
 
-    session_id = request.session_id or generate_session_id()
-    symptoms = normalize_symptoms(request.symptoms)
-
-    emergency, flag = check_emergency(symptoms)
+    # 1️⃣ Emergency check
+    emergency = check_emergency(user_text)
     if emergency:
-        response = ChatResponse(
-            session_id=session_id,
-            emergency=True,
-            possible_conditions={},
-            advice=f"🚨 Emergency symptom detected: {flag}. Seek immediate medical help.",
-            disclaimer=DISCLAIMER
+        return ChatResponse(
+            reply=emergency,
+            emergency=True
         )
-        store_message(session_id, symptoms, response.dict())
-        return response
 
-    condition_map = map_symptoms(symptoms)
-    advice = generate_advice(condition_map)
+    # 2️⃣ Symptom analysis (non-diagnostic)
+    reply = analyze_symptoms(user_text)
 
-    response = ChatResponse(
-        session_id=session_id,
-        emergency=False,
-        possible_conditions=condition_map,
-        advice=advice,
-        disclaimer=DISCLAIMER
+    return ChatResponse(
+        reply=reply,
+        emergency=False
     )
-
-    store_message(session_id, symptoms, response.dict())
-    return response

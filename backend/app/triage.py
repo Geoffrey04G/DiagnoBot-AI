@@ -1,14 +1,19 @@
-import json
-from pathlib import Path
+EMERGENCY_KEYWORDS = [
+    "chest pain",
+    "difficulty breathing",
+    "unconscious",
+    "severe bleeding",
+    "stroke",
+    "heart attack",
+    "seizure",
+    "high fever with rash"
+]
 
-DATA_PATH = Path(__file__).parent.parent / "data" / "emergency_rules.json"
-
-def check_emergency(symptoms):
-    with open(DATA_PATH) as f:
-        rules = json.load(f)
-
-    for symptom in symptoms:
-        if symptom in rules["red_flags"]:
-            return True, symptom
-
-    return False, None
+def check_emergency(text: str):
+    for keyword in EMERGENCY_KEYWORDS:
+        if keyword in text:
+            return (
+                "⚠️ This may indicate a medical emergency. "
+                "Please seek immediate medical attention or contact emergency services."
+            )
+    return None
