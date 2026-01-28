@@ -1,4 +1,4 @@
-EMERGENCY_KEYWORDS = [
+EMERGENCY_SYMPTOMS = [
     "chest pain",
     "difficulty breathing",
     "unconscious",
@@ -9,11 +9,6 @@ EMERGENCY_KEYWORDS = [
     "high fever with rash"
 ]
 
-def check_emergency(text: str):
-    for keyword in EMERGENCY_KEYWORDS:
-        if keyword in text:
-            return (
-                "⚠️ This may indicate a medical emergency. "
-                "Please seek immediate medical attention or contact emergency services."
-            )
-    return None
+def check_emergency(text: str) -> bool:
+    text = text.lower()
+    return any(symptom in text for symptom in EMERGENCY_SYMPTOMS)

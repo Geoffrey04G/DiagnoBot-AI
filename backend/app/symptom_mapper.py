@@ -1,21 +1,39 @@
-def analyze_symptoms(text: str) -> str:
-    if "fever" in text and "headache" in text:
-        return (
-            "Based on the symptoms you mentioned, this could be associated with a "
-            "common viral infection or fatigue. Ensure adequate rest, hydration, "
-            "and monitor your symptoms. If fever persists beyond 2–3 days or worsens, "
-            "consult a healthcare professional."
+def map_symptoms(text: str, current_state: dict | None = None):
+    text = text.lower()
+
+    state = current_state or {
+        "duration": None,
+        "severity": None,
+        "associated_symptoms": None
+    }
+
+    # Detect duration
+    if not state["duration"] and any(word in text for word in ["day", "days", "hour", "hours"]):
+        state["duration"] = text
+
+    # Detect severity
+    if not state["severity"] and any(word in text for word in ["mild", "moderate", "severe", "heavy"]):
+        state["severity"] = text
+
+    # Detect associated symptoms
+    if not state["associated_symptoms"] and any(
+        word in text for word in ["throat", "cough", "body pain", "fatigue"]
+    ):
+        state["associated_symptoms"] = text
+
+    questions = []
+
+    if not state["duration"]:
+        questions.append("How long have you been experiencing these symptoms?")
+    elif not state["severity"]:
+        questions.append("How severe are the symptoms — mild, moderate, or severe?")
+    elif not state["associated_symptoms"]:
+        questions.append(
+            "Do you have any other symptoms like sore throat, cough, body pain, or fatigue?"
         )
 
-    if "stomach" in text or "vomiting" in text:
-        return (
-            "These symptoms may relate to digestive discomfort such as indigestion "
-            "or mild food-related illness. Drink fluids and eat light foods. "
-            "Seek medical advice if symptoms persist."
-        )
-
-    return (
-        "Thank you for sharing your symptoms. While this assistant cannot provide a "
-        "medical diagnosis, it is recommended to monitor your condition and consult "
-        "a healthcare professional if symptoms worsen or persist."
-    )
+    return {
+        "state": state,
+        "questions": questions,
+        "completed": len(questions) == 0
+    }

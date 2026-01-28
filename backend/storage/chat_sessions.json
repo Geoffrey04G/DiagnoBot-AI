@@ -24,5 +24,12 @@
         "disclaimer": "\u26a0\ufe0f Disclaimer: This system provides preliminary health guidance only. It does not diagnose diseases or replace professional medical advice. If symptoms persist or worsen, consult a qualified healthcare professional."
       }
     }
-  ]
+  ],
+  "default": {
+    "state": {
+      "duration": "for 1 day",
+      "severity": "mild",
+      "associated_symptoms": "body pain"
+    }
+  }
 }
